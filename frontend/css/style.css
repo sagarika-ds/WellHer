@@ -385,3 +385,37 @@ legend {
   .grid-2 { grid-template-columns: repeat(2, 1fr); }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
 }
+
+
+/* 7. Redesign and dark mode ------------------------------------------- */
+:root {
+  color-scheme: light;
+  --primary: #7444b5; --primary-dark: #592f94; --primary-soft: #f1e9fc;
+  --bg: #fcf8fd; --surface: rgba(255, 255, 255, .78); --border: #eadcf0;
+  --on-primary: #fff; --radius: 22px;
+  --shadow: 0 12px 32px rgba(116, 68, 181, .10);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #c9a5f5; --primary-dark: #dcc4fb; --primary-soft: #35254b; --accent: #ff8fb3;
+  --bg: #17111f; --surface: rgba(42, 32, 55, .78); --border: #463759; --on-primary: #1b1024;
+  --text: #f6f0fb; --muted: #c4b8d2; --shadow: 0 12px 32px rgba(0, 0, 0, .35);
+  --success: #7fd6a8; --success-soft: #173527; --error: #ffaaa4; --error-soft: #44201f;
+  --warning: #ffcf7a; --warning-soft: #43310f;
+}
+body {
+  min-height: 100vh;
+  background: radial-gradient(60rem 30rem at 0% 0%, rgba(255, 170, 190, .28), transparent),
+    radial-gradient(50rem 30rem at 100% 10%, rgba(170, 130, 250, .24), transparent), var(--bg);
+}
+h1 { font-size: 2rem; letter-spacing: -.02em; }
+.card { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow); }
+.site-header { background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.site-header .container { flex-wrap: wrap; }
+.btn { border-radius: 999px; }
+.btn, .btn:hover, .nav a[aria-current="page"] { color: var(--on-primary); }
+.btn-secondary { background: transparent; color: var(--primary); }
+.btn-secondary:hover { background: var(--primary-soft); color: var(--primary-dark); }
+.btn-danger, .btn-danger:hover { color: var(--on-primary); }
+.nav a { border-radius: 999px; }
