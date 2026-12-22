@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cycle · WellHer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #ring { display: block; width: min(320px, 100%); margin: 0 auto; }
+    #ring circle.arc { fill: none; stroke-width: 18; transition: stroke-dasharray .8s; }
+    #ring text { text-anchor: middle; fill: var(--text); }
+    #strip { display: flex; gap: .5rem; overflow-x: auto; padding: .75rem 0; cursor: grab; user-select: none; }
+    #strip button { flex: 0 0 4rem; padding: .75rem 0; border-radius: 2rem; border: 3px solid; background: var(--surface); color: var(--text); }
+    #strip button[aria-pressed="true"] { transform: translateY(-6px); background: var(--primary-soft); }
+    #strip button.predicted { border-style: dashed; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="home.html">WellHer</a>
+      <nav class="nav" aria-label="Main">
+        <a href="home.html">Home</a>
+        <a href="cycle.html" aria-current="page">Cycle</a>
+        <a href="log.html">Log</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+      <button id="logout" class="btn btn-secondary" type="button">Log out</button>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Your cycle</h1>
+    <div id="message" class="alert hidden"></div>
+    <section class="card">
+      <svg id="ring" viewBox="0 0 220 220" role="img" aria-label="Cycle phases"></svg>
+      <div id="strip" aria-label="Days of this cycle"></div>
+      <p id="detail" aria-live="polite"></p>
+      <p id="forecast" class="muted small"></p>
+      <a class="btn" href="log.html">Log a period or symptom</a>
+    </section>
+  </main>
+  <footer class="site-footer">For awareness only, not a medical diagnosis or contraception.</footer>
+  <script type="module" src="js/cycle.js"></script>
+</body>
+</html>

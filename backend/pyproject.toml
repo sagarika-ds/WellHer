@@ -16,6 +16,8 @@ dependencies = [
   "redis>=5.0",
   "arq>=0.26",
   "prometheus-client>=0.20",
+  "torch>=2.4",
+  "numpy>=1.26",
 ]
 
 [project.optional-dependencies]
