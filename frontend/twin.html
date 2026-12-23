@@ -11,7 +11,8 @@
     .day { position: absolute; left: 50%; top: 15px; width: 160px; height: 215px; margin-left: -80px; padding: 1rem; border-radius: 24px;
       border: 2px solid var(--border); background: var(--bg); box-shadow: var(--shadow); text-align: center; transition: transform .45s, opacity .45s; }
     .day b { display: block; font-size: 3rem; }
-    .period { background: var(--accent); color: var(--bg); }
+    .p0 { background: #b8335f; color: #fff; } .p1 { background: #b86a1c; color: #fff; } .p2 { background: #22766b; color: #fff; } .p3 { background: #5f3894; color: #fff; }
+    .wave { transform-origin: 196px 190px; animation: wave 1.2s ease-in-out infinite alternate; } @keyframes wave { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
     .next { border: 3px dashed var(--accent); }
     #twin { display: block; width: min(300px, 100%); margin: auto; }
     #twin ellipse { transform-origin: 110px 110px; }
@@ -24,7 +25,6 @@
       <a class="brand" href="home.html">WellHer</a>
       <nav class="nav" aria-label="Main">
         <a href="home.html">Home</a>
-        <a href="cycle.html">Cycle</a>
         <a href="twin.html" aria-current="page">Twin</a>
         <a href="log.html">Log</a>
         <a href="learn.html">Learn</a>
@@ -34,34 +34,14 @@
     </div>
   </header>
   <main class="container">
-    <h1>Your cycle twin</h1>
+    <h1>Your twin</h1>
     <div id="message" class="alert hidden"></div>
-    <section class="card"><svg id="twin" viewBox="0 0 220 220" role="img" aria-label="Cycle twin"></svg><p id="insight"></p></section>
-    <section class="card">
-      <button id="prev" class="btn btn-secondary btn-small" type="button">‹</button> <strong id="month"></strong>
+    <section class="card" id="girl" style="text-align:center"></section>
+    <section class="card"><button id="prev" class="btn btn-secondary btn-small" type="button">‹</button> <strong id="month"></strong>
       <button id="next" class="btn btn-secondary btn-small" type="button">›</button>
-      <div id="cal" tabindex="0" aria-label="Day cards. Use arrow keys or swipe."></div>
-      <p class="muted small">Swipe the cards to move through days; arrows jump a month. Filled = recorded period, dashed = predicted.</p>
-    </section>
-    <section class="card">
-      <h2>Voice log</h2>
-      <button id="mic" class="btn" type="button">🎙 Speak</button>
-      <textarea id="said" aria-label="What you said" placeholder="I have cramps and a headache today"></textarea>
-      <div id="found"></div>
-      <button id="save" class="btn hidden" type="button">Confirm and save</button>
-    </section>
-    <section class="card">
-      <h2>Ask WellHer</h2>
-      <label><input id="share" type="checkbox"> Send my question, period dates and symptom counts to Anthropic’s AI</label>
-      <div id="chat" aria-live="polite"></div>
-      <input id="question" aria-label="Your question" maxlength="500" placeholder="What did I feel last cycle?">
-      <button id="ask" class="btn" type="button">Ask</button>
-    </section>
+      <div id="cal" tabindex="0" aria-label="Day cards. Swipe or use arrow keys."></div></section>
   </main>
   <footer class="site-footer">For awareness only, not a medical diagnosis or contraception.</footer>
   <script type="module" src="js/twin.js"></script>
-  <script type="module" src="js/charts.js"></script>
-  <script type="module" src="js/hormones.js"></script>
-  <script type="module" src="js/countdown.js"></script>
 </body>
 </html>

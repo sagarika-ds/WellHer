@@ -13,7 +13,6 @@
       <a class="brand" href="home.html">WellHer</a>
       <nav class="nav" aria-label="Main">
         <a href="home.html">Home</a>
-        <a href="cycle.html">Cycle</a>
         <a href="twin.html">Twin</a>
         <a href="log.html">Log</a>
         <a href="learn.html" aria-current="page">Learn</a>
@@ -23,7 +22,13 @@
     </div>
   </header>
   <main class="container">
-    <h1>Learn</h1>
+    <h1>Ask / Learn</h1>
+    <section class="card"><h2>Ask WellHer</h2>
+      <label><input id="share" type="checkbox"> Send my question, period dates and symptom counts to Anthropic’s AI</label>
+      <div id="chat" aria-live="polite"></div>
+      <input id="question" maxlength="500" aria-label="Your question" placeholder="What did I feel last cycle?">
+      <button id="ask" class="btn" type="button">Ask</button></section>
+    <section class="card"><h2>Quick facts</h2><ul><li>A period usually lasts 2 to 7 days.</li><li>Cycle length is counted from the first day of one period to the next.</li><li>Small changes from month to month are common.</li><li>Stress, illness and weight change can delay a period.</li><li>Pregnancy is possible even with irregular periods.</li><li>Gentle movement and warmth may ease cramps.</li><li>Bleeding through a pad every 1 to 2 hours needs medical advice.</li></ul></section>
     <details class="card" open><summary><strong>The menstrual cycle</strong></summary><p>It runs from the first day of one period to the day before the next. About 28 days is average, and many cycles are a little shorter or longer. A period usually lasts 2 to 7 days.</p></details>
     <details class="card"><summary><strong>The four phases</strong></summary><p>Menstrual: the womb lining sheds. Follicular: an egg develops and the lining starts to thicken. Ovulation: an ovary releases the egg. Luteal: the time after ovulation, usually about 10 to 16 days before the next period. These timings differ between people.</p></details>
     <details class="card"><summary><strong>Period pain and PMS</strong></summary><p>Cramps are common, and a heat pad or gentle movement may help. PMS can include mood changes, irritability and headaches.</p></details>
@@ -38,5 +43,6 @@
     import { startPrivatePage } from "./js/layout.js";
     startPrivatePage();
   </script>
+  <script type="module" src="js/ask.js"></script>
 </body>
 </html>

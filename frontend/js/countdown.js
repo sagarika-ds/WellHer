@@ -11,7 +11,7 @@ function show(big, small) {
 }
 
 Promise.all([api("/predictions/cycle"), api("/cycles?limit=13")]).then(([p, cycles]) => {
-  let next = p.next_start, basis = "model estimate";
+  let next = p.next_start, basis = (p.method + ", from your cycles of " + (p.used || []).join(", ") + " days");
   if (!p.ready && p.last_start) {
     // Too little history for the model: use your own average gap, else a typical 28 days.
     const starts = cycles.map((c) => Date.parse(c.start_date)).sort((a, b) => a - b);

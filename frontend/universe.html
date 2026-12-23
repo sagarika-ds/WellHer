@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
   <title>WellHer Universe</title>
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #150d2b; color: #fbf4ff; font: 15px -apple-system, system-ui, sans-serif; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: radial-gradient(circle at 50% 30%, #6b3f7e, #2a1747 55%, #120a26); color: #fbf4ff; font: 15px -apple-system, system-ui, sans-serif; }
     canvas { display: block; touch-action: none; }
     .glass { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
     h1 { position: fixed; top: 10px; left: 18px; margin: 0; font-weight: 300; letter-spacing: .3em; font-size: 1.1rem; }
@@ -17,9 +18,35 @@
     #panel iframe { width: 100%; height: 100%; border: 0; }
     #close { position: absolute; top: 8px; right: 14px; background: #3b2460; }
     #bubble { position: fixed; z-index: 4; max-width: 210px; padding: 10px 14px; border-radius: 20px 20px 20px 4px; background: #fff; color: #3b2460; pointer-events: none; transition: opacity .3s; }
+    h1 { left: 0; right: 0; text-align: center; font: 500 1.7rem "Cormorant Garamond", serif; color: #ffe9c4; text-shadow: 0 0 18px #ffb6e6; }
+    #bubble { z-index: 11; background: rgba(255,248,253,.96); border: 1px solid #ffd98a; font: italic 600 1.1rem "Cormorant Garamond", serif; }
+    #intro { position: fixed; inset: 0; z-index: 9; display: grid; place-content: center; text-align: center; background: radial-gradient(circle, #5a3170, #120a26); }
+    #intro.go { animation: gone .8s 3.4s forwards; }
+    #intro:not(.go) b, #intro:not(.go) span { animation-play-state: paused; opacity: 0; }
+    #enter { margin: 30px auto 0; background: #ffd98a; color: #3b2460; }
+    #bubble button { background: #7444b5; color: #fff; border: 0; margin: 6px 6px 0 0; }
+    #intro b { font: italic 600 clamp(3.5rem, 14vw, 8rem) "Cormorant Garamond", serif; color: #ffe9c4; text-shadow: 0 0 40px #ff9fdc; animation: bloom 1.4s both, rise 1s 2.6s forwards; }
+    #intro span { display: inline-block; margin: 6px 10px; font-size: 1.1rem; animation: fly .9s both; }
+    @keyframes bloom { from { opacity: 0; letter-spacing: .5em; filter: blur(14px); } }
+    @keyframes fly { from { opacity: 0; transform: translateY(90px) rotateX(80deg); } }
+    @keyframes rise { to { transform: translateY(-42vh) scale(.25); } }
+    @keyframes gone { to { opacity: 0; visibility: hidden; } }
+    h1, #bubble, #intro b { font-family: Nunito, system-ui, sans-serif; font-style: normal; }
+    #panel { left: 50%; right: auto; top: 5vh; bottom: 82px; width: min(760px, 94vw); background: #1b1030;
+      transform: translateX(-50%) scale(.6); }
+    #panel.open { transform: translateX(-50%) scale(1); transition: .5s cubic-bezier(.2,1.4,.4,1); }
+    #close { background: #7444b5; color: #fff; }
+    nav { top: 64px; bottom: auto; flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; padding: 0 10px; }
+    nav button.glass { flex: 0 0 auto; display: grid; justify-items: center; gap: 4px; min-width: 92px; border: 1px solid #e7c27d; border-radius: 8px; background: rgba(20,8,36,.55); transition: transform .2s; }
+    nav button.glass:hover { transform: scale(1.12); }
+    #panel { top: 148px; bottom: 16px; }
+    #rail { position: fixed; right: 14px; top: 170px; z-index: 1; display: grid; gap: 8px; }
+    #rail[hidden] { display: none; }
+    #rail button { border: 1px solid #e7c27d; border-radius: 8px; background: rgba(20,8,36,.55); text-align: left; }
   </style>
 </head>
 <body>
+  <div id="intro"><b>WellHer</b><button id="enter" type="button">✨ Enter WellHer</button></div>
   <h1>WELLHER</h1>
   <nav aria-label="Worlds"></nav>
   <div id="panel" class="glass"><button id="close" class="glass" type="button">✕ Back</button><iframe title="WellHer feature"></iframe></div>

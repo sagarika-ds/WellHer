@@ -10,7 +10,7 @@ from app.ml import cycle_lstm
 from app.services.records import CycleService
 
 router = APIRouter(prefix="/predictions", tags=["Predictions"])
-MIN_LENGTHS = 3
+MIN_LENGTHS = 1  # one completed cycle (two logged period starts)
 
 
 @router.get("/cycle")
@@ -29,6 +29,8 @@ async def predict_cycle(auth: AuthContext = Depends(require_consent("health_trac
     if len(lengths) < MIN_LENGTHS or not cycle_lstm.PATH.exists():
         return out
     length, spread = cycle_lstm.predict(lengths)
-    return out | {"ready": True, "length": round(length), "spread": max(1, round(spread)),
+    recent = lengths[-6:]
+    method = "BiLSTM model"
+    return out | {"ready": True, "length": round(length), "spread": max(1, round(spread)), "bilstm": round(length, 1),
                   "next_start": rows[-1].start_date + timedelta(days=round(length)),
-                  "note": "Experimental estimate from a model trained on synthetic data."}
+                  "method": method, "used": recent, "average": round(sum(recent) / len(recent), 1), "note": f"Experimental estimate from {method}."}

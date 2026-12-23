@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note for today · WellHer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="home.html">WellHer</a>
+      <nav class="nav" aria-label="Main">
+        <a href="home.html">Home</a>
+        <a href="twin.html">Twin</a>
+        <a href="log.html">Log</a>
+        <a href="learn.html" aria-current="page">Learn</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+      <button id="logout" class="btn btn-secondary" type="button">Log out</button>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Note for today</h1>
+    <div id="message" class="alert hidden"></div>
+    <section class="card"><p id="cheer" style="font-size:1.2rem;font-weight:700"></p>
+      <textarea id="note" rows="7" style="width:100%" aria-label="Today’s note" placeholder="How was today?"></textarea>
+      <button id="keep" class="btn" type="button">Save note</button> <span id="kept" role="status"></span>
+      <p class="muted small">Notes stay in this browser only. Do not use a shared computer.</p></section>
+  </main>
+  <footer class="site-footer">For awareness only, not a medical diagnosis or contraception.</footer>
+  <script type="module">
+    import { startPrivatePage } from "./js/layout.js";
+    startPrivatePage();
+  </script>
+  <script type="module" src="js/note.js"></script>
+</body>
+</html>

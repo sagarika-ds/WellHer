@@ -421,3 +421,19 @@ h1 { font-size: 2rem; letter-spacing: -.02em; }
 .nav a { border-radius: 999px; }
 .embedded .site-header, .embedded .site-footer { display: none; }
 .embedded body { background: var(--bg); }
+
+.embedded { --glow: #ff8fc4; }
+.embedded[data-world="cycle"] { --glow: #b48cff; }
+.embedded[data-world="twin"] { --glow: #5fe0d0; }
+.embedded[data-world="log"] { --glow: #ffb877; }
+.embedded[data-world="learn"] { --glow: #8fbcff; }
+.embedded body { background: radial-gradient(40rem 30rem at 20% 0%, color-mix(in srgb, var(--glow) 40%, transparent), transparent), #1b1030 fixed; }
+.embedded h1, .embedded h2 { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; color: var(--glow); }
+.embedded .card { border-color: color-mix(in srgb, var(--glow) 55%, transparent); border-radius: 40px 14px; transition: transform .2s;
+  box-shadow: 0 18px 40px rgba(0,0,0,.45), inset 0 0 30px color-mix(in srgb, var(--glow) 14%, transparent); animation: arrive .8s both; }
+.embedded .card:nth-of-type(2n) { animation-delay: .15s; }
+@keyframes arrive { from { opacity: 0; translate: 0 50px; scale: .92; } }
+
+/* One readable font everywhere */
+:root { --font: Nunito, system-ui, sans-serif; }
+h1, h2, .embedded h1, .embedded h2 { font-family: var(--font); font-style: normal; font-weight: 800; }
