@@ -100,7 +100,6 @@ function showSummary(summary) {
   }
   const rows = [
     summaryRow("Days logged", String(summary.n_entries)),
-    summaryRow("Average sleep", orDash(summary.avg_sleep_hours, " h")),
     summaryRow("Average activity", orDash(summary.avg_activity_minutes, " min")),
     summaryRow("Average stress", orDash(summary.avg_stress, " / 5")),
   ];

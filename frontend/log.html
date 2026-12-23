@@ -14,6 +14,7 @@
       <nav class="nav" aria-label="Main">
         <a href="home.html">Home</a>
         <a href="cycle.html">Cycle</a>
+        <a href="twin.html">Twin</a>
         <a href="log.html" aria-current="page">Log</a>
         <a href="settings.html">Settings</a>
       </nav>
@@ -29,7 +30,7 @@
     <div id="consent-box" class="card hidden">
       <h2>Allow storing your health logs?</h2>
       <p>
-        To save periods, symptoms, sleep and mood, WellHer needs your permission to store them.
+        To save periods and symptoms, WellHer needs your permission to store them.
         You can turn this off again later.
       </p>
       <button id="consent-button" class="btn" type="button">Allow storing my health logs</button>
@@ -109,7 +110,7 @@
 
       <!-- ===================== Daily ===================== -->
       <section class="card" aria-labelledby="daily-title">
-        <h2 id="daily-title">Sleep, water, activity and stress</h2>
+        <h2 id="daily-title">Water, activity and stress</h2>
         <form id="daily-form">
           <div id="daily-message" class="alert hidden"></div>
           <div class="field">
@@ -118,11 +119,11 @@
             <p class="hint">One entry per day. Saving a day that already has one updates it.</p>
           </div>
           <div class="grid grid-2">
-            <div class="field">
+            <div style="display:none" class="field">
               <label for="daily-sleep">Sleep (hours)</label>
               <input id="daily-sleep" name="sleep_hours" type="number" min="0" max="24" step="0.5">
             </div>
-            <div class="field">
+            <div style="display:none" class="field">
               <label for="daily-quality">Sleep quality</label>
               <select id="daily-quality" name="sleep_quality">
                 <option value="">Not recorded</option>
@@ -164,7 +165,7 @@
       </section>
 
       <!-- ===================== Mood ===================== -->
-      <section class="card" aria-labelledby="mood-title">
+      <section class="card hidden" aria-labelledby="mood-title">
         <h2 id="mood-title">Mood</h2>
         <form id="mood-form">
           <div id="mood-message" class="alert hidden"></div>
