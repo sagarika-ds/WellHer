@@ -1,4 +1,15 @@
-"""Wellness chat over the user's own records. Uses the Anthropic API when ANTHROPIC_API_KEY is set."""
+    facts = (
+        "Period start dates: "
+        + (", ".join(str(c.start_date) for c in cycles) or "none")
+        + ". Symptom counts: "
+        + (
+            ", ".join(
+                f"{k} {n}"
+                for k, n in Counter(x.symptom_code for x in logs).most_common()
+            )
+            or "none"
+        )
+    )"""Wellness chat over the user's own records. Uses the Anthropic API when ANTHROPIC_API_KEY is set."""
 import asyncio
 import json
 import os

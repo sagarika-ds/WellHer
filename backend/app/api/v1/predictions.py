@@ -1,4 +1,14 @@
-from datetime import timedelta
+    return out | {
+        "ready": True,
+        "length": round(length),
+        "spread": max(1, round(spread)),
+        "bilstm": round(length, 1),
+        "next_start": rows[-1].start_date + timedelta(days=round(length)),
+        "method": method,
+        "used": recent,
+        "average": round(sum(recent) / len(recent), 1),
+        "note": f"Experimental estimate from {method}.",
+    }from datetime import timedelta
 
 from fastapi import APIRouter, Depends
 from redis.asyncio import Redis
