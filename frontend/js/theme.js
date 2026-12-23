@@ -21,3 +21,6 @@
     (header || document.body).appendChild(button);
   });
 })();
+
+// Inside the 3D universe a page is shown as a floating panel, without its own header.
+if (window.top !== window) document.documentElement.classList.add("embedded");

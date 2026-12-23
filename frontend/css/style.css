@@ -419,3 +419,5 @@ h1 { font-size: 2rem; letter-spacing: -.02em; }
 .btn-secondary:hover { background: var(--primary-soft); color: var(--primary-dark); }
 .btn-danger, .btn-danger:hover { color: var(--on-primary); }
 .nav a { border-radius: 999px; }
+.embedded .site-header, .embedded .site-footer { display: none; }
+.embedded body { background: var(--bg); }
