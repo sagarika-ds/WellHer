@@ -1,5 +1,6 @@
 // voice.js: speak your symptoms on the Log page; you confirm before saving.
 import { api } from "./api.js";
+import { detect } from "./detect.js";
 
 const WORDS = { cramps: /cramp/, headache: /headache/, fatigue: /tired|fatigue|low energy|energy is low/, bloating: /bloat/,
   nausea: /nause/, back_pain: /back (pain|ache|hurts)/, acne: /acne|pimple/, irritability: /irritat/, cravings: /craving/ };
@@ -14,9 +15,10 @@ mic.onclick = () => {
   const rec = new Speech();
   status.textContent = "I’m listening.....";
   rec.onerror = (e) => { status.textContent = "Microphone problem: " + e.error; };
-  rec.onresult = (e) => {
+  rec.onresult = async (e) => {
     const text = e.results[0][0].transcript;
-    const found = Object.keys(WORDS).filter((k) => WORDS[k].test(text.toLowerCase()));
+    status.textContent = "Understanding.....";
+    const found = await detect(text, Object.keys(WORDS).filter((k) => WORDS[k].test(text.toLowerCase())));
     status.textContent = `You said “${text}”.`;
     choice.replaceChildren();
     if (!found.length) return;

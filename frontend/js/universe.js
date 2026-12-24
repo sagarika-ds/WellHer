@@ -1,6 +1,8 @@
 // universe.js: 3D world. Existing pages open as floating panels, so their features are unchanged.
 import * as THREE from "../vendor/three.module.min.js";
 import { api } from "./api.js";
+import { detect } from "./detect.js";
+import { isLoggedIn } from "./auth.js";
 
 const WORLDS = [
   ["Today", "home.html", 0, "Your countdown and today’s logs.", 0],
@@ -8,11 +10,11 @@ const WORLDS = [
   ["Prediction", "prediction.html", 0, "Your next period, estimated by the BiLSTM model.", 9],
   ["Patterns", "patterns.html", 0, "Symptom heatmap and typical hormone pattern.", 1],
   ["Log", "log.html", 0, "Record periods and symptoms, by typing or voice.", 3],
-  ["Note", "note.html", 0, "Write today’s note and get a little encouragement.", 7],
-  ["Ask / Learn", "learn.html", 0, "Ask questions and read period facts.", 4],
+  ["AI Chat", "note.html", 0, "Type a question to your AI companion.", 7],
   ["Progress", "progress.html", 0, "Your streak and badges.", 8],
   ["Settings", "settings.html", 0, "Your privacy choices and account.", 5],
-  ["Sign in", "login.html", 0, "Sign in or create your account.", 6],
+  ["Sign in", "login.html", 0, "Sign in, or log out of your account.", 6],
+  ["Create account", "signup.html", 0, "Make your own private profile.", 4],
 ];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const panel = document.getElementById("panel"), frame = panel.querySelector("iframe"), bubble = document.getElementById("bubble");
@@ -136,7 +138,7 @@ function aim(x, y) {
 let marked, lastY = innerHeight / 2;
 const peek = (y = lastY) => { lastY = Math.min(innerHeight - 190, Math.max(120, y)); aim(12, lastY); };
 const follow = (x, y) => { if (focus) peek(y); else aim(x - 90, y + 70); };
-addEventListener("pointerdown", (e) => { if (!e.target.closest("#bubble, #voice, #rail, nav")) follow(e.clientX, e.clientY); });
+addEventListener("pointerdown", (e) => { if (!e.target.closest("#bubble, #voice, #rail, #history, #talk, nav")) follow(e.clientX, e.clientY); });
 function guide(el) {
   if (marked) marked.style.outline = "";
   marked = el;
@@ -147,8 +149,8 @@ function guide(el) {
 const SYMPTOMS = [["cramps", /cramp/i], ["headache", /headache/i], ["fatigue", /tired|fatigue|low energy/i], ["bloating", /bloat/i],
   ["nausea", /nause/i], ["back_pain", /back pain/i], ["acne", /acne/i], ["cravings", /craving/i]];
 // If the words mention a symptom, ask before saving anything.
-function offer(text) {
-  const found = SYMPTOMS.filter(([, r]) => r.test(text)).map(([code]) => code);
+const keywords = (text) => SYMPTOMS.filter(([, r]) => r.test(text)).map(([code]) => code);
+function offer(text, found = keywords(text)) {
   if (!found.length) return false;
   const names = found.join(", ").replaceAll("_", " ");
   say(`I noticed: ${names}. Shall I add this to today? `, 20000);
@@ -176,10 +178,11 @@ voice.onclick = () => {
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Speech) return say("Voice is not supported in this browser. Try Chrome or Safari.");
   const rec = new Speech();
-  rec.onresult = (e) => {
+  rec.onresult = async (e) => {
     clearInterval(listening);
     const heard = e.results[0][0].transcript;
-    if (!offer(heard)) say(`I heard “${heard}”, but no symptom I know. Try “I have cramps”.`, 10000);
+    say("Understanding.....", 60000);
+    if (!offer(heard, await detect(heard, keywords(heard)))) say(`I heard “${heard}”, but no symptom I know. Try “I have cramps”.`, 10000);
   };
   rec.onerror = (e) => clearInterval(listening) || say("Microphone problem: " + e.error);
   let dots = 0;
@@ -196,19 +199,33 @@ for (const code of ["cramps", "headache", "fatigue", "bloating", "nausea", "acne
   const name = code === "fatigue" ? "Low energy" : code[0].toUpperCase() + code.slice(1);
   rail.append(Object.assign(document.createElement("button"), { type: "button", textContent: "+ " + name, onclick: () =>
     api("/symptoms", { method: "POST", body: { logged_at: new Date().toISOString(), symptom_code: code, severity: 3 } })
-      .then(() => say(`Okay! Added ${name}.`)).catch(() => say("Please sign in first.")) }));
+      .then(() => { say(`Okay! Added ${name}.`); showToday(); }).catch(() => say("Please sign in first.")) }));
 }
 document.body.append(rail);
+const todayList = Object.assign(document.createElement("div"), { id: "today" });
+rail.append(todayList);
+function showToday() {
+  if (!isLoggedIn()) return;
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  api("/symptoms?limit=20&date_from=" + encodeURIComponent(start.toISOString())).then((logs) => {
+    todayList.innerText = "Today’s logs\n" + (logs.map((l) => "• " + l.symptom_code.replace("_", " ")).join("\n") || "None yet");
+  }).catch(() => { todayList.textContent = ""; });
+}
+showToday();
 let focus = null;
 function open(orb) {
   focus = orb;
   peek();
   voice.hidden = rail.hidden = true;
+  for (const id of ["history", "talk"]) document.getElementById(id).hidden = true;
   frame.src = orb.userData.url;
   panel.classList.add("open");
   say(orb.userData.help);
 }
-document.getElementById("close").onclick = () => { focus = null; voice.hidden = rail.hidden = false; panel.classList.remove("open"); say("Back in your universe. Where to next?"); loadCycle(); };
+document.getElementById("close").onclick = () => { focus = null; voice.hidden = rail.hidden = false;
+  for (const id of ["history", "talk"]) document.getElementById(id).hidden = false;
+  showToday(); panel.classList.remove("open"); say("Back in your universe. Where to next?"); loadCycle(); };
 for (const orb of orbs) {
   const b = Object.assign(document.createElement("button"), { type: "button", className: "glass", innerHTML: `<svg viewBox="0 0 100 100" width="30" height="30" fill="none" stroke="#e7c27d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[orb.userData.icon]}"/></svg><span>${orb.userData.name}</span>`, onclick: () => { open(orb); guide(b); } });
   document.querySelector("nav").append(b);
@@ -243,6 +260,7 @@ frame.onload = () => {
 };
 
 function loadCycle() {
+  if (!isLoggedIn()) return say("Hi, I’m your guide. Please sign in or create an account.");
   api("/predictions/cycle").then((p) => {
     if (!p.last_start) return say("Hi! Open Log and add your last period to light up your cycle.");
     const today = Math.floor((Date.now() - new Date(p.last_start + "T00:00")) / 864e5) + 1;
@@ -312,5 +330,29 @@ document.getElementById("enter").onclick = (e) => {
     speechSynthesis.speak(hello);
   }
   say("Hey, welcome to WellHer!");
-  setTimeout(() => { intro.remove(); aim(110, innerHeight - 190); loadCycle(); }, 4200);
+  setTimeout(() => { intro.remove(); aim(70, innerHeight - 70); loadCycle(); }, 4200);
 };
+
+// Private features appear only while someone is signed in.
+let signedIn = null;
+function lock() {
+  if (signedIn === isLoggedIn()) return;
+  signedIn = isLoggedIn();
+  for (const b of document.querySelectorAll("nav button")) {
+    const name = b.textContent.trim();
+    if (name === "Create account") b.hidden = signedIn;
+    else if (name === "Sign in" || name === "Account") b.querySelector("span").textContent = signedIn ? "Account" : "Sign in";
+    else b.hidden = !signedIn;
+  }
+  for (const id of ["voice", "rail", "history", "talk"]) document.getElementById(id).style.display = signedIn ? "" : "none";
+  if (!signedIn) {
+    document.getElementById("chat").replaceChildren();
+    document.getElementById("today").textContent = "";
+    bubble.style.opacity = 0;
+  } else {
+    showToday();
+    loadCycle();
+  }
+}
+addEventListener("storage", lock); // sign-in and log-out happen inside the pop-up
+lock();

@@ -39,3 +39,6 @@ if (window.top !== window) {
 
 document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet",
   href: "https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" }));
+
+// The plain address opens the universe.
+if (window.top === window && ["/", "/index.html"].includes(location.pathname)) location.replace("/universe.html");

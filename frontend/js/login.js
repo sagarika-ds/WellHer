@@ -4,7 +4,7 @@
 //   POST /auth/login  { email, password }  -> { access_token, refresh_token, expires_in }
 
 import { api } from "./api.js";
-import { isLoggedIn, saveTokens } from "./auth.js";
+import { clearTokens, isLoggedIn, saveTokens } from "./auth.js";
 import { setBusy, showAlert } from "./ui.js";
 
 const form = document.getElementById("login-form");
@@ -17,7 +17,18 @@ const params = new URLSearchParams(location.search);
 const next = /^[a-z]+\.html$/.test(params.get("next") || "") ? params.get("next") : "home.html";
 
 if (isLoggedIn()) {
-  location.replace(next);
+  api("/auth/me").then((me) => {
+    const card = document.createElement("section");
+    card.className = "card";
+    card.innerHTML = '<h1>Your account</h1><p></p><button class="btn" type="button">Log out</button>';
+    card.querySelector("p").textContent = `Signed in as ${me.display_name || ""} (${me.email})`;
+    card.querySelector("button").onclick = async () => {
+      try { await api("/auth/logout", { method: "POST" }); } catch {}
+      clearTokens();
+      location.replace("login.html");
+    };
+    document.querySelector("main").replaceChildren(card);
+  }).catch(() => {});
 }
 
 // forgot.js sends people here with ?reset=done after they change their password.

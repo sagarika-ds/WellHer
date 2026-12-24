@@ -26,5 +26,5 @@ async function logOut() {
     // Even if the server can't be reached, we still forget the tokens below.
   }
   clearTokens();
-  location.href = "index.html";
+  location.href = "login.html";
 }

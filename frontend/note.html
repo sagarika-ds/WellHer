@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Note for today · WellHer</title>
+  <title>AI Companion · WellHer</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
 </head>
@@ -15,19 +15,28 @@
         <a href="home.html">Home</a>
         <a href="twin.html">Twin</a>
         <a href="log.html">Log</a>
-        <a href="learn.html" aria-current="page">Learn</a>
         <a href="settings.html">Settings</a>
       </nav>
       <button id="logout" class="btn btn-secondary" type="button">Log out</button>
     </div>
   </header>
   <main class="container">
-    <h1>Note for today</h1>
+    <h1>AI Companion</h1>
     <div id="message" class="alert hidden"></div>
-    <section class="card"><p id="cheer" style="font-size:1.2rem;font-weight:700"></p>
-      <textarea id="note" rows="7" style="width:100%" aria-label="Today’s note" placeholder="How was today?"></textarea>
-      <button id="keep" class="btn" type="button">Save note</button> <span id="kept" role="status"></span>
-      <p class="muted small">Notes stay in this browser only. Do not use a shared computer.</p></section>
+    <section class="card"><p id="cheer" style="font-size:1.2rem;font-weight:700"></p></section>
+    <section class="card"><h2>Ask me anything</h2>
+      <div id="chat" aria-live="polite"></div>
+      <input id="question" maxlength="500" aria-label="Your question" placeholder="What phase am I in?">
+      <button id="ask" class="btn" type="button">Ask</button></section>
+  <section class="card"><h2>Quick facts</h2><ul><li>A period usually lasts 2 to 7 days.</li><li>Cycle length is counted from the first day of one period to the next.</li><li>Small changes from month to month are common.</li><li>Stress, illness and weight change can delay a period.</li><li>Pregnancy is possible even with irregular periods.</li><li>Gentle movement and warmth may ease cramps.</li><li>Bleeding through a pad every 1 to 2 hours needs medical advice.</li></ul></section>
+    <details class="card" open><summary><strong>The menstrual cycle</strong></summary><p>It runs from the first day of one period to the day before the next. About 28 days is average, and many cycles are a little shorter or longer. A period usually lasts 2 to 7 days.</p></details>
+    <details class="card"><summary><strong>The four phases</strong></summary><p>Menstrual: the womb lining sheds. Follicular: an egg develops and the lining starts to thicken. Ovulation: an ovary releases the egg. Luteal: the time after ovulation, usually about 10 to 16 days before the next period. These timings differ between people.</p></details>
+    <details class="card"><summary><strong>Period pain and PMS</strong></summary><p>Cramps are common, and a heat pad or gentle movement may help. PMS can include mood changes, irritability and headaches.</p></details>
+    <details class="card"><summary><strong>When to see a doctor</strong></summary><p>Get advice if periods last more than 7 days, become irregular or stop, if you need to change a pad or tampon every 1 to 2 hours, if pain is severe, or if you bleed between periods or after sex.</p></details>
+    <details class="card"><summary><strong>Tracking helps</strong></summary><p>A record of dates and symptoms gives a doctor a clearer picture. App estimates are not a diagnosis and must not be used as contraception.</p></details>
+    <p class="muted small">Read more from the NHS: <a href="https://www.nhs.uk/conditions/periods/" rel="noopener">Periods</a>,
+      <a href="https://www.nhs.uk/conditions/irregular-periods/" rel="noopener">Irregular periods</a>,
+      <a href="https://www.nhs.uk/conditions/heavy-periods/" rel="noopener">Heavy periods</a>.</p>
   </main>
   <footer class="site-footer">For awareness only, not a medical diagnosis or contraception.</footer>
   <script type="module">
@@ -35,5 +44,6 @@
     startPrivatePage();
   </script>
   <script type="module" src="js/note.js"></script>
+  <script type="module" src="js/ask.js"></script>
 </body>
 </html>
