@@ -225,3 +225,21 @@ Developed as an academic technology project.
 
 </div>
 
+ML: cd ~/WellHer/backend; source ~/wellher-venv/bin/activate; python -m app.ml.cycle_lstm
+Database: docker exec postgres psql -U wellness -d wellness -c "\dt"
+docker exec postgres psql -U wellness -d wellness -c "select symptom_code, logged_at from symptom_logs order by logged_at desc limit 5"
+Backend: open this in your browser to see all the APIs:
+http://127.0.0.1:8001/docs
+Database: this needs a small viewer called Adminer. Run this once in Terminal:
+
+bash
+docker run -d --name adminer --link postgres -p 127.0.0.1:8080:8080 adminer
+
+Then open http://127.0.0.1:8080 and log in with:
+
+Field	Value
+System	PostgreSQL
+Server	postgres
+Username	wellness
+Password	testpw
+Database	wellness
