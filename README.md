@@ -37,7 +37,7 @@ The interface uses a purple, space-inspired visual theme and an animated teddy-b
 - **Privacy controls** — choose how health information is used, and access data-management options.
 
 > **Important:** Cycle estimates are informational predictions, not medical conclusions. Model performance and predictions depend on the available data and have not been clinically validated.
-
+<!--
 ## Application Screenshots
 
 The screenshots below show the application's current interface.
@@ -75,7 +75,7 @@ The screenshots below show the application's current interface.
 ![WellHer account screen](docs/screenshots/account.png)
 
 ---
-
+-->
 ## Technology Stack
 
 | Layer | Technologies |
