@@ -6,7 +6,7 @@
 
 **Understand your cycle. Track your wellness. Learn from your patterns.**
 
-A women's wellness platform for menstrual cycle tracking, symptom and lifestyle logging, cycle estimates, and accessible wellness information — presented through an engaging interface with a friendly floating companion.
+A women wellness platform for menstrual cycle tracking, symptom and lifestyle logging, cycle estimates, and accessible wellness information — presented through an engaging interface with a friendly floating companion.
 
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
